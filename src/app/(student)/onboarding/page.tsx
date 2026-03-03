@@ -375,7 +375,9 @@ export default function OnboardingPage() {
               <NeuCard variant="mint" size="sm" className="mt-4 text-center">
                 <p className="text-sm font-semibold text-ink-primary">
                   Kamu punya{" "}
-                  <span className="text-gaspol-primary">{packageDays} hari</span>{" "}
+                  <span className="text-gaspol-primary">
+                    {packageDays} hari
+                  </span>{" "}
                   untuk persiapan! 💪
                 </p>
               </NeuCard>

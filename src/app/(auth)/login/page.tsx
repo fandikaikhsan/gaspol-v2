@@ -79,99 +79,99 @@ export default function LoginPage() {
   return (
     <div className="w-full">
       <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight">🎯 Gaspol</h1>
-          <p className="mt-2 text-sm text-ink-tertiary">Masuk ke akun kamu</p>
+        <h1 className="text-3xl font-bold tracking-tight">🎯 Gaspol</h1>
+        <p className="mt-2 text-sm text-ink-tertiary">Masuk ke akun kamu</p>
+      </div>
+
+      {callbackError && (
+        <div className="mb-4 rounded-xl border-2 border-error-border bg-error-surface p-3 text-sm text-error-text">
+          {callbackError === "auth_callback_failed"
+            ? "Autentikasi gagal. Silakan coba lagi."
+            : callbackError === "verification_failed"
+              ? "Verifikasi email gagal. Silakan minta ulang."
+              : "Terjadi kesalahan."}
+        </div>
+      )}
+
+      {resetSuccess && (
+        <div className="mb-4 rounded-xl border-2 border-success-border bg-success-surface p-3 text-sm text-success-text">
+          Password berhasil diubah. Silakan masuk.
+        </div>
+      )}
+
+      <form onSubmit={handleLogin} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="nama@email.com"
+            value={formData.email}
+            onChange={(e) => updateField("email", e.target.value)}
+            className={`h-12 rounded-xl border-2 ${
+              fieldErrors.email
+                ? "border-error-border"
+                : "border-border-default"
+            }`}
+            autoComplete="email"
+          />
+          {fieldErrors.email && (
+            <p className="text-xs text-error-text">{fieldErrors.email}</p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Password</Label>
+            <Link
+              href="/reset-password"
+              className="text-xs text-gaspol-primary hover:underline"
+            >
+              Lupa password?
+            </Link>
+          </div>
+          <Input
+            id="password"
+            type="password"
+            placeholder="Masukkan password"
+            value={formData.password}
+            onChange={(e) => updateField("password", e.target.value)}
+            className={`h-12 rounded-xl border-2 ${
+              fieldErrors.password
+                ? "border-error-border"
+                : "border-border-default"
+            }`}
+            autoComplete="current-password"
+          />
+          {fieldErrors.password && (
+            <p className="text-xs text-error-text">{fieldErrors.password}</p>
+          )}
         </div>
 
-        {callbackError && (
-          <div className="mb-4 rounded-xl border-2 border-error-border bg-error-surface p-3 text-sm text-error-text">
-            {callbackError === "auth_callback_failed"
-              ? "Autentikasi gagal. Silakan coba lagi."
-              : callbackError === "verification_failed"
-                ? "Verifikasi email gagal. Silakan minta ulang."
-                : "Terjadi kesalahan."}
+        {error && (
+          <div className="rounded-xl border-2 border-error-border bg-error-surface p-3 text-sm text-error-text">
+            {error}
           </div>
         )}
 
-        {resetSuccess && (
-          <div className="mb-4 rounded-xl border-2 border-success-border bg-success-surface p-3 text-sm text-success-text">
-            Password berhasil diubah. Silakan masuk.
-          </div>
-        )}
+        <Button
+          type="submit"
+          disabled={loading}
+          className="h-12 w-full rounded-xl bg-gaspol-primary text-[15px] font-semibold text-ink-inverse shadow-[var(--shadow-soft)] hover:bg-gaspol-primary-hover"
+        >
+          {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+          Masuk
+        </Button>
+      </form>
 
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="nama@email.com"
-              value={formData.email}
-              onChange={(e) => updateField("email", e.target.value)}
-              className={`h-12 rounded-xl border-2 ${
-                fieldErrors.email
-                  ? "border-error-border"
-                  : "border-border-default"
-              }`}
-              autoComplete="email"
-            />
-            {fieldErrors.email && (
-              <p className="text-xs text-error-text">{fieldErrors.email}</p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password">Password</Label>
-              <Link
-                href="/reset-password"
-                className="text-xs text-gaspol-primary hover:underline"
-              >
-                Lupa password?
-              </Link>
-            </div>
-            <Input
-              id="password"
-              type="password"
-              placeholder="Masukkan password"
-              value={formData.password}
-              onChange={(e) => updateField("password", e.target.value)}
-              className={`h-12 rounded-xl border-2 ${
-                fieldErrors.password
-                  ? "border-error-border"
-                  : "border-border-default"
-              }`}
-              autoComplete="current-password"
-            />
-            {fieldErrors.password && (
-              <p className="text-xs text-error-text">{fieldErrors.password}</p>
-            )}
-          </div>
-
-          {error && (
-            <div className="rounded-xl border-2 border-error-border bg-error-surface p-3 text-sm text-error-text">
-              {error}
-            </div>
-          )}
-
-          <Button
-            type="submit"
-            disabled={loading}
-            className="h-12 w-full rounded-xl bg-gaspol-primary text-[15px] font-semibold text-ink-inverse shadow-[var(--shadow-soft)] hover:bg-gaspol-primary-hover"
-          >
-            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            Masuk
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-ink-tertiary">
-          Belum punya akun?{" "}
-          <Link
-            href="/signup"
-            className="font-medium text-gaspol-primary hover:underline"
-          >
-            Daftar
-          </Link>
-        </p>
+      <p className="mt-6 text-center text-sm text-ink-tertiary">
+        Belum punya akun?{" "}
+        <Link
+          href="/signup"
+          className="font-medium text-gaspol-primary hover:underline"
+        >
+          Daftar
+        </Link>
+      </p>
     </div>
   )
 }
